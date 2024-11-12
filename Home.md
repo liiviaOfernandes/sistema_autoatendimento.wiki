@@ -39,6 +39,7 @@ Objetivo: Criar objetos sem expor a lógica de criação ao cliente.
 Uso no Sistema: O padrão Factory foi utilizado para criar objetos de produtos. Através da ProductFactory, conseguimos gerar instâncias de produtos com características diferentes, facilitando a manutenção e a extensibilidade do código.
 
 Snippet de Código: 
+
 class ProductFactory {
     public static function create($type) {
         if ($type == 'regular') {
@@ -48,6 +49,7 @@ class ProductFactory {
         }
     }
 }
+
 3. Princípios de Projeto
 Princípio da Responsabilidade Única (SRP)
 Objetivo: Cada classe deve ter uma única responsabilidade e não ser sobrecarregada com múltiplas funções.
@@ -55,6 +57,7 @@ Objetivo: Cada classe deve ter uma única responsabilidade e não ser sobrecarre
 Uso no Sistema: A classe CarrinhoController tem a responsabilidade de gerenciar o carrinho de compras, enquanto a classe Database é responsável apenas pela conexão ao banco de dados. Isso facilita a manutenção do código e a expansão de funcionalidades.
 
 Snippet de Código:
+
 class CarrinhoController {
     private $db;
 
@@ -64,6 +67,7 @@ class CarrinhoController {
 
     // Funções específicas para o carrinho
 }
+
 Princípio da Inversão de Dependência (DIP)
 Objetivo: Classes de alto nível não devem depender de classes de baixo nível. Ambas devem depender de abstrações.
 
@@ -87,6 +91,7 @@ class CarrinhoController {
         $this->db = $db;
     }
 }
+
 4. Framework (Opcional)
 Framework Utilizado
 Optamos por não utilizar um framework específico para o desenvolvimento deste sistema, já que ele foi desenvolvido de forma simples, com foco em aprendizado de padrões de projeto e princípios de design. No entanto, se fosse necessário escalar o projeto no futuro, frameworks como Laravel (para PHP) ou Symfony poderiam ser adotados para facilitar a construção de sistemas mais complexos e robustos.
