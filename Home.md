@@ -13,25 +13,25 @@ Objetivo: Garantir que uma classe tenha apenas uma instância e fornecer um pont
 
 Uso no Sistema: O padrão Singleton foi utilizado na classe Database, responsável pela conexão com o banco de dados. Com isso, garantimos que a conexão com o banco de dados seja única e reutilizada durante o ciclo de vida da aplicação.
 
-class Database {
-    private static $instance;
-    private $conn;
+`class Database {`
+    `private static $instance;`
+    `private $conn;`
 
-    private function __construct() {
-        // Configurações da conexão
-    }
+    `private function __construct() {`
+        `// Configurações da conexão`
+    `}`
 
-    public static function getInstance() {
-        if (self::$instance == null) {
-            self::$instance = new Database();
-        }
-        return self::$instance;
-    }
+    `public static function getInstance() {`
+        `if (self::$instance == null) {`
+            `self::$instance = new Database();`
+        `}`
+        `return self::$instance;`
+    `}`
 
-    public function connect() {
-        return $this->conn;
-    }
-}
+    `public function connect() {`
+        `return $this->conn;`
+    `}`
+`}`
 
 Factory
 Objetivo: Criar objetos sem expor a lógica de criação ao cliente.
@@ -40,15 +40,15 @@ Uso no Sistema: O padrão Factory foi utilizado para criar objetos de produtos. 
 
 Snippet de Código: 
 
-class ProductFactory {
-    public static function create($type) {
-        if ($type == 'regular') {
-            return new RegularProduct();
-        } elseif ($type == 'discounted') {
-            return new DiscountedProduct();
-        }
-    }
-}
+`class ProductFactory {`
+    `public static function create($type) {`
+        `if ($type == 'regular') {`
+            `return new RegularProduct();`
+        `} elseif ($type == 'discounted') {`
+            `return new DiscountedProduct();`
+        `}`
+    `}`
+`}`
 
 3. Princípios de Projeto
 Princípio da Responsabilidade Única (SRP)
@@ -58,15 +58,15 @@ Uso no Sistema: A classe CarrinhoController tem a responsabilidade de gerenciar 
 
 Snippet de Código:
 
-class CarrinhoController {
-    private $db;
+`class CarrinhoController {`
+    `private $db;`
 
-    public function __construct(Database $db) {
-        $this->db = $db;
-    }
+    `public function __construct(Database $db) {`
+        `$this->db = $db;`
+    `}`
 
-    // Funções específicas para o carrinho
-}
+    `// Funções específicas para o carrinho`
+`}`
 
 Princípio da Inversão de Dependência (DIP)
 Objetivo: Classes de alto nível não devem depender de classes de baixo nível. Ambas devem depender de abstrações.
@@ -74,23 +74,23 @@ Objetivo: Classes de alto nível não devem depender de classes de baixo nível.
 Uso no Sistema: A CarrinhoController depende de uma abstração de banco de dados, e não de uma implementação específica. Isso possibilita a troca do banco de dados no futuro sem impactar diretamente no funcionamento do sistema.
 
 Snippet de Código:
-interface DatabaseInterface {
-    public function connect();
-}
+`interface DatabaseInterface {`
+    `public function connect();`
+`}`
 
-class MySQLDatabase implements DatabaseInterface {
-    public function connect() {
-        // Conexão com MySQL
-    }
-}
+`class MySQLDatabase implements DatabaseInterface {`
+    `public function connect() {`
+        `// Conexão com MySQL`
+    `}`
+`}`
 
-class CarrinhoController {
-    private $db;
+`class CarrinhoController {`
+    `private $db;`
 
-    public function __construct(DatabaseInterface $db) {
-        $this->db = $db;
-    }
-}
+    `public function __construct(DatabaseInterface $db) {`
+        `$this->db = $db;`
+    `}`
+`}`
 
 4. Framework (Opcional)
 Framework Utilizado
