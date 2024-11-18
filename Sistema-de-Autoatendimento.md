@@ -144,6 +144,3 @@ Curso: Bacharelado em Sistemas de Informação
 Disciplina: Programação Orientada a Objetos 2 – 2024/1  
 Professora: Fabíola S. F. Pereira  
 
----
-
-Se precisar de ajustes ou mais detalhes, é só avisar! 😊
